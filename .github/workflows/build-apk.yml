@@ -1,0 +1,43 @@
+
+name: Build ShopKart Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ShopKart_Starter_Project.zip'
+      - '.github/workflows/build-apk.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Extract ShopKart
+        run: unzip ShopKart_Starter_Project.zip
+
+      - name: Generate Android project
+        working-directory: ShopKart
+        run: flutter create --platforms=android,web .
+
+      - name: Install dependencies
+        working-directory: ShopKart
+        run: flutter pub get
+
+      - name: Build Android APK
+        working-directory: ShopKart
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShopKart-Android
+          path: ShopKart/build/app/outputs/flutter-apk/app-release.apk
