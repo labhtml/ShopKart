@@ -23,7 +23,9 @@ jobs:
 
       - name: Extract ShopKart
         run: unzip ShopKart_Starter_Project.zip
-
+      - name: Fix Flutter layout error
+        run: |
+          sed -i 's/Wrap(mainAxisSize: MainAxisSize.min/Row(mainAxisSize: MainAxisSize.min/' ShopKart/lib/main.dart
       - name: Generate Android project
         working-directory: ShopKart
         run: flutter create --platforms=android,web .
